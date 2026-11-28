@@ -29,6 +29,6 @@ figure=go.Figure()
 figure.add_trace(go.Scatter(x=instrument_dates,y=instrument_values,mode="lines",name=instrument["ticker"]))
 figure.add_trace(go.Scatter(x=benchmark_dates,y=benchmark_values,mode="lines",name=benchmark["ticker"]))
 figure.update_layout(title="Instrument vs Benchmark - Base 100",xaxis_title="Date",yaxis_title="Base 100")
-app.layout=html.Div([html.H1("MarketPulse"),context,performance])
+app.layout=html.Div([html.H1("MarketPulse"),context,performance,dcc.Graph(figure=figure)])
 if __name__=="__main__":
     app.run()
