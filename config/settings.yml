@@ -6,7 +6,8 @@ app:
   name: MarketPulse
 
 market:
-  provider: csv
+  provider: bloomberg
+  # Final provider mode: APPROVED_SAMPLE
   lookback: 1mo
   interval: 1d
 
@@ -19,4 +20,6 @@ market:
     name: S&P 500
 
 data:
+  # CSV fallback file
   file: data/sample/prices.csv
+  # Bloomberg sample: data/sample/bloomberg_reference_sample.json
