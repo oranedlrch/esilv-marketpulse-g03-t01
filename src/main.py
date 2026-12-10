@@ -1,12 +1,12 @@
-from pathlib import Path
 import argparse
 import csv
 import json
+from pathlib import Path
 
 from analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
+    calculate_period_return,
     calculate_relative_performance,
 )
 
@@ -109,16 +109,12 @@ def build_market_snapshot(provider_mode="APPROVED_SAMPLE", provider="bloomberg")
         benchmark_prices = filter_prices(prices, benchmark["ticker"])
         provider_label = "CSV / JSON"
 
-    aligned_instrument, aligned_benchmark = align_series(
-        instrument_prices, benchmark_prices
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
 
-    relative_performance = calculate_relative_performance(
-        instrument_return, benchmark_return
-    )
+    relative_performance = calculate_relative_performance(instrument_return, benchmark_return)
 
     instrument_base_100 = calculate_base_100(aligned_instrument)
     benchmark_base_100 = calculate_base_100(aligned_benchmark)
@@ -141,11 +137,7 @@ def build_market_snapshot(provider_mode="APPROVED_SAMPLE", provider="bloomberg")
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--provider",
-        choices=("csv", "yahoo", "bloomberg"),
-        default="bloomberg"
-    )
+    parser.add_argument("--provider", choices=("csv", "yahoo", "bloomberg"), default="bloomberg")
     args = parser.parse_args()
 
     snapshot = build_market_snapshot(provider=args.provider)

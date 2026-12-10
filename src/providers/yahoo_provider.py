@@ -1,6 +1,5 @@
 import yfinance as yf
 
-
 CANONICAL_TO_YAHOO = {
     "AAPL": "AAPL",
     "SP500": "^GSPC",
@@ -16,14 +15,16 @@ def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
 
     prices = []
     for date, row in data.sort_index().iterrows():
-        prices.append({
-            "date": date.strftime("%Y-%m-%d"),
-            "ticker": canonical_ticker,
-            "open": float(row[("Open", symbol)]),
-            "high": float(row[("High", symbol)]),
-            "low": float(row[("Low", symbol)]),
-            "close": float(row[("Close", symbol)]),
-            "volume": int(row[("Volume", symbol)]),
-        })
+        prices.append(
+            {
+                "date": date.strftime("%Y-%m-%d"),
+                "ticker": canonical_ticker,
+                "open": float(row[("Open", symbol)]),
+                "high": float(row[("High", symbol)]),
+                "low": float(row[("Low", symbol)]),
+                "close": float(row[("Close", symbol)]),
+                "volume": int(row[("Volume", symbol)]),
+            }
+        )
 
     return prices
