@@ -1,6 +1,5 @@
 import json
 
-
 BLOOMBERG_IDENTIFIERS = {
     "AAPL": "AAPL US Equity",
     "SP500": "SPX Index",
@@ -22,15 +21,17 @@ def normalize_bloomberg_history(raw_data, canonical_ticker):
     rows = []
 
     for observation in raw_data["observations"]:
-        rows.append({
-            "date": observation["observation_date"],
-            "ticker": canonical_ticker,
-            "open": float(observation["open_value"]),
-            "high": float(observation["high_value"]),
-            "low": float(observation["low_value"]),
-            "close": float(observation["close_value"]),
-            "volume": int(observation["volume_value"]),
-        })
+        rows.append(
+            {
+                "date": observation["observation_date"],
+                "ticker": canonical_ticker,
+                "open": float(observation["open_value"]),
+                "high": float(observation["high_value"]),
+                "low": float(observation["low_value"]),
+                "close": float(observation["close_value"]),
+                "volume": int(observation["volume_value"]),
+            }
+        )
 
     return rows
 

@@ -10,8 +10,8 @@ def index_by_date(prices):
 def align_series(instrument_prices, benchmark_prices):
     instrument_by_date = index_by_date(instrument_prices)
     benchmark_by_date = index_by_date(benchmark_prices)
-    aligned_instrument=[]
-    aligned_benchmark=[]
+    aligned_instrument = []
+    aligned_benchmark = []
     for date in sorted(instrument_by_date):
         if date in benchmark_by_date:
             aligned_instrument.append(instrument_by_date[date])
@@ -42,12 +42,15 @@ def calculate_base_100(prices):
     for row in prices:
         close = float(row["close"])
         value = (close / first_close) * 100.0
-        base_100.append({
-            "date": row["date"],
-            "ticker": row["ticker"],
-            "value": value,
-        })
+        base_100.append(
+            {
+                "date": row["date"],
+                "ticker": row["ticker"],
+                "value": value,
+            }
+        )
     return base_100
+
 
 def calculate_relative_performance(instrument_return, benchmark_return):
     return instrument_return - benchmark_return
